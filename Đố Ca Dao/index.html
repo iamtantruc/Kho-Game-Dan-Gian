@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đố Ca Dao - Game Dân Gian Việt Nam</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <h1>Đố Ca Dao</h1>
+            </div>
+            <div class="subtitle">Khám phá kho tàng văn hóa dân gian Việt Nam</div>
+        </header>
+
+        <main>
+            <!-- Màn hình chào -->
+            <section id="welcome-screen" class="screen active">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h2>Chào mừng đến với Game Đố Ca Dao</h2>
+                    <p>Thử thách kiến thức của bạn về kho tàng ca dao tục ngữ Việt Nam. Trả lời đúng các câu hỏi để nhận điểm thưởng!</p>
+                    
+                    <div class="game-info">
+                        <div class="info-card">
+                            <i class="fas fa-clock"></i>
+                            <h3>10 Câu Hỏi</h3>
+                            <p>Mỗi vòng chơi có 10 câu hỏi</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-star"></i>
+                            <h3>3 Mức Độ</h3>
+                            <p>Từ dễ đến khó</p>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-trophy"></i>
+                            <h3>Điểm Cao</h3>
+                            <p>Cạnh tranh với bạn bè</p>
+                        </div>
+                    </div>
+                    
+                    <div class="difficulty-selector">
+                        <h3>Chọn độ khó:</h3>
+                        <div class="difficulty-buttons">
+                            <button class="difficulty-btn" data-level="easy">
+                                <i class="fas fa-seedling"></i> Dễ
+                            </button>
+                            <button class="difficulty-btn" data-level="medium">
+                                <i class="fas fa-tree"></i> Trung bình
+                            </button>
+                            <button class="difficulty-btn" data-level="hard">
+                                <i class="fas fa-mountain"></i> Khó
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button id="start-btn" class="btn-primary">
+                        <i class="fas fa-play-circle"></i> Bắt đầu chơi
+                    </button>
+                </div>
+            </section>
+
+            <!-- Màn hình game -->
+            <section id="game-screen" class="screen">
+                <div class="game-header">
+                    <div class="game-stats">
+                        <div class="stat">
+                            <span class="stat-label">Câu hỏi:</span>
+                            <span id="current-question">1/10</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Điểm:</span>
+                            <span id="score">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Thời gian:</span>
+                            <span id="timer">30</span>s
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div id="progress" class="progress"></div>
+                    </div>
+                </div>
+                
+                <div class="game-content">
+                    <div class="question-container">
+                        <div class="question-header">
+                            <i class="fas fa-quote-left"></i>
+                            <h2 id="question-text">Đang tải câu hỏi...</h2>
+                            <i class="fas fa-quote-right"></i>
+                        </div>
+                        <div id="ai-round" class="ai-round">
+                            <div class="ai-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="ai-text">
+                                <p>Vòng này có <span class="highlight">AI hỗ trợ</span>! Bạn có thể sử dụng gợi ý từ AI.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="answers-container">
+                        <!-- Các đáp án sẽ được thêm bằng JavaScript -->
+                    </div>
+                    
+                    <div class="game-controls">
+                        <button id="hint-btn" class="btn-secondary">
+                            <i class="fas fa-lightbulb"></i> Gợi ý từ AI
+                        </button>
+                        <button id="next-btn" class="btn-primary" disabled>
+                            <i class="fas fa-arrow-right"></i> Câu tiếp theo
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="hint-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-robot"></i> Gợi ý từ AI</h3>
+                            <button class="close-modal">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <p id="hint-text">Đang tạo gợi ý...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Màn hình kết quả -->
+            <section id="result-screen" class="screen">
+                <div class="result-content">
+                    <div class="result-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2>Chúc mừng!</h2>
+                    <p>Bạn đã hoàn thành vòng chơi</p>
+                    
+                    <div class="result-stats">
+                        <div class="result-stat">
+                            <h3 id="final-score">0</h3>
+                            <p>Điểm số</p>
+                        </div>
+                        <div class="result-stat">
+                            <h3 id="correct-answers">0/10</h3>
+                            <p>Câu trả lời đúng</p>
+                        </div>
+                        <div class="result-stat">
+                            <h3 id="time-spent">0s</h3>
+                            <p>Thời gian</p>
+                        </div>
+                    </div>
+                    
+                    <div class="performance">
+                        <h3>Đánh giá:</h3>
+                        <p id="performance-text">Đang tính toán...</p>
+                    </div>
+                    
+                    <div class="result-buttons">
+                        <button id="play-again-btn" class="btn-primary">
+                            <i class="fas fa-redo"></i> Chơi lại
+                        </button>
+                        <button id="change-difficulty-btn" class="btn-secondary">
+                            <i class="fas fa-sliders-h"></i> Chọn độ khó khác
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>© 2023 Game Đố Ca Dao - Bảo tồn văn hóa dân gian Việt Nam</p>
+            <p class="footer-note">Các câu ca dao được sưu tầm từ kho tàng văn học dân gian Việt Nam</p>
+        </footer>
+    </div>
+
+    <!-- Hiệu ứng confetti -->
+    <div id="confetti-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game 2: Rắn Săn Mồi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+      <link rel="icon" type="image/png" href="/images/fav.png">
+
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1><i class="fas fa-dragon"></i> SNAKE MASTER</h1>
+            <div class="game-info">
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">ĐIỂM SỐ</span>
+                        <span id="score">0</span>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fas fa-ruler-vertical"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">ĐỘ DÀI</span>
+                        <span id="length">3</span>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">TỐC ĐỘ</span>
+                        <span id="speed">1</span>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">THỜI GIAN</span>
+                        <span id="timer">00:00</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="game-area">
+                <div class="game-setup">
+                    <div class="difficulty-selector">
+                        <h3><i class="fas fa-layer-group"></i> CHẾ ĐỘ:</h3>
+                        <div class="difficulty-buttons">
+                            <button class="difficulty-btn active" data-speed="150">
+                                <i class="fas fa-star"></i>
+                                <span>Bình thường</span>
+                            </button>
+                            <button class="difficulty-btn" data-speed="100">
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>Nhanh</span>
+                            </button>
+                            <button class="difficulty-btn" data-speed="70">
+                                <i class="fas fa-stars"></i>
+                                <span>Siêu tốc</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="player-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-crown"></i>
+                            <span>Kỷ lục: <span id="high-score">0</span></span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-apple-alt"></i>
+                            <span>Đã ăn: <span id="food-count">0</span></span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-skull-crossbones"></i>
+                            <span>Game over: <span id="game-over-count">0</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-canvas-container">
+                    <div class="canvas-wrapper">
+                        <canvas id="game-canvas" width="800" height="500"></canvas>
+                        <div id="game-overlay" class="overlay hidden">
+                            <div class="overlay-content">
+                                <h2 id="overlay-title">SẴN SÀNG?</h2>
+                                <p id="overlay-message">Nhấn BẮT ĐẦU để bắt đầu chơi</p>
+                                <button id="overlay-btn">
+                                    <i class="fas fa-play"></i>
+                                    BẮT ĐẦU
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-controls-mobile">
+                        <div class="control-row">
+                            <button class="mobile-control-btn" id="up-btn">
+                                <i class="fas fa-arrow-up"></i>
+                            </button>
+                        </div>
+                        <div class="control-row">
+                            <button class="mobile-control-btn" id="left-btn">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <button class="mobile-control-btn" id="down-btn">
+                                <i class="fas fa-arrow-down"></i>
+                            </button>
+                            <button class="mobile-control-btn" id="right-btn">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="start-btn" class="primary-btn">
+                        <i class="fas fa-play"></i>
+                        BẮT ĐẦU
+                    </button>
+                    <button id="pause-btn">
+                        <i class="fas fa-pause"></i>
+                        TẠM DỪNG
+                    </button>
+                    <button id="powerup-btn">
+                        <i class="fas fa-bolt"></i>
+                        NĂNG LƯỢNG
+                    </button>
+                    <button id="reset-btn">
+                        <i class="fas fa-redo"></i>
+                        CHƠI LẠI
+                    </button>
+                    <a href="../index.html" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        KHO GAME
+                    </a>
+                </div>
+                
+                <div class="instructions">
+                    <div class="instruction-col">
+                        <h3><i class="fas fa-gamepad"></i> ĐIỀU KHIỂN:</h3>
+                        <div class="control-info">
+                            <div class="control-item">
+                                <span class="control-key">W/↑</span>
+                                <span>Đi lên</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="control-key">S/↓</span>
+                                <span>Đi xuống</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="control-key">A/←</span>
+                                <span>Qua trái</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="control-key">D/→</span>
+                                <span>Qua phải</span>
+                            </div>
+                            <div class="control-item">
+                                <span class="control-key">P/SPACE</span>
+                                <span>Tạm dừng</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-col">
+                        <h3><i class="fas fa-trophy"></i> LUẬT CHƠI:</h3>
+                        <p>1. Ăn thức ăn để tăng điểm và độ dài</p>
+                        <p>2. Tránh đâm vào tường và chính mình</p>
+                        <p>3. Thu thập đá quý để được điểm bonus</p>
+                        <p>4. Sử dụng năng lượng để bất tử tạm thời</p>
+                        <p>5. Hoàn thành thử thách để nhận huy hiệu</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>SNAKE MASTER &copy; 2023 - Thách thức kỹ năng của bạn!</p>
+        </footer>
+    </div>
+    
+    <!-- Modal kết quả -->
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="result-title">GAME OVER!</h2>
+                <div class="result-icon">
+                    <i class="fas fa-skull"></i>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <div class="result-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-trophy"></i>
+                        <div class="stat-value" id="result-score">0</div>
+                        <div class="stat-label">Điểm số</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-ruler-vertical"></i>
+                        <div class="stat-value" id="result-length">0</div>
+                        <div class="stat-label">Độ dài</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-value" id="result-time">00:00</div>
+                        <div class="stat-label">Thời gian</div>
+                    </div>
+                </div>
+                
+                <div class="result-rank">
+                    <h3>XẾP HẠNG: <span id="rank">NGƯỜI MỚI</span></h3>
+                    <div class="rank-bar">
+                        <div class="rank-progress" id="rank-progress"></div>
+                    </div>
+                </div>
+                
+                <div class="achievements">
+                    <h3>HUY HIỆU ĐẠT ĐƯỢC:</h3>
+                    <div class="achievement-list" id="achievement-list">
+                        <!-- Huy hiệu sẽ được thêm bằng JS -->
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button id="play-again-btn" class="modal-btn primary">
+                        <i class="fas fa-redo"></i> Chơi lại
+                    </button>
+                    <button id="share-btn" class="modal-btn secondary">
+                        <i class="fas fa-share-alt"></i> Chia sẻ
+                    </button>
+                    <button id="new-game-btn" class="modal-btn tertiary">
+                        <i class="fas fa-plus-circle"></i> Game mới
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div id="notification" class="notification hidden">
+        <div class="notification-content"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

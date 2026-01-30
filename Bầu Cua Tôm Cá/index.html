@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 Bầu Cua Tôm Cá - Game Đỉnh Cao</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="particle" style="--i:1"></div>
+        <div class="particle" style="--i:2"></div>
+        <div class="particle" style="--i:3"></div>
+        <div class="particle" style="--i:4"></div>
+        <div class="particle" style="--i:5"></div>
+        <div class="particle" style="--i:6"></div>
+        <div class="particle" style="--i:7"></div>
+        <div class="particle" style="--i:8"></div>
+        <div class="particle" style="--i:9"></div>
+        <div class="particle" style="--i:10"></div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-center" id="notification-center"></div>
+
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="logo-wrapper">
+                <div class="logo-circle animate__animated animate__pulse animate__infinite">
+                    <i class="fas fa-dice-d20"></i>
+                </div>
+                <div class="logo-title">
+                    <h1>BẦU <span class="accent">CUA</span> TÔM <span class="accent">CÁ</span></h1>
+                    <p class="game-subtitle">Game dân gian Việt Nam đẳng cấp</p>
+                </div>
+            </div>
+
+            <div class="player-info">
+                <div class="info-card money-card">
+                    <div class="info-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">SỐ DƯ</span>
+                        <span class="info-value" id="balance">1,000</span>
+                        <span class="info-unit">XU</span>
+                    </div>
+                </div>
+
+                <div class="info-card bet-card">
+                    <div class="info-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">TỔNG CƯỢC</span>
+                        <span class="info-value" id="total-bet">0</span>
+                        <span class="info-unit">XU</span>
+                    </div>
+                </div>
+
+                <div class="info-card profit-card">
+                    <div class="info-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="info-content">
+                        <span class="info-label">LỢI NHUẬN</span>
+                        <span class="info-value" id="total-profit">0</span>
+                        <span class="info-unit">XU</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Left Column - Dice -->
+            <section class="game-column dice-column">
+                <div class="panel dice-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-dice"></i> KẾT QUẢ XÚC XẮC</h2>
+                        <div class="panel-tools">
+                            <button class="tool-btn sound-toggle" id="sound-toggle" title="Âm thanh">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="tool-btn help-btn" id="help-btn" title="Hướng dẫn">
+                                <i class="fas fa-question-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dice-area">
+                        <!-- Dice Cup -->
+                        <div class="dice-cup-container">
+                            <div class="cup-wrapper">
+                                <div class="dice-cup" id="dice-cup">
+                                    <div class="cup-inner">
+                                        <div class="cup-shine"></div>
+                                    </div>
+                                    <div class="cup-handle"></div>
+                                </div>
+                                <div class="cup-shadow"></div>
+                            </div>
+                            <div class="cup-label">BẦU CUA</div>
+                        </div>
+
+                        <!-- Dice Results -->
+                        <div class="dice-results">
+                            <div class="dice-item">
+                                <div class="dice-box" id="dice1">
+                                    <div class="dice-content">
+                                        <i class="fas fa-question"></i>
+                                    </div>
+                                    <div class="dice-reflection"></div>
+                                </div>
+                                <div class="dice-name">XÚC XẮC 1</div>
+                            </div>
+
+                            <div class="dice-item">
+                                <div class="dice-box" id="dice2">
+                                    <div class="dice-content">
+                                        <i class="fas fa-question"></i>
+                                    </div>
+                                    <div class="dice-reflection"></div>
+                                </div>
+                                <div class="dice-name">XÚC XẮC 2</div>
+                            </div>
+
+                            <div class="dice-item">
+                                <div class="dice-box" id="dice3">
+                                    <div class="dice-content">
+                                        <i class="fas fa-question"></i>
+                                    </div>
+                                    <div class="dice-reflection"></div>
+                                </div>
+                                <div class="dice-name">XÚC XẮC 3</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dice-controls">
+                        <button class="control-btn roll-btn" id="roll-btn">
+                            <i class="fas fa-play"></i>
+                            <span>LẮC XÚC XẮC</span>
+                            <div class="btn-sparkle"></div>
+                        </button>
+                        
+                        <button class="control-btn auto-btn" id="auto-roll-btn">
+                            <i class="fas fa-robot"></i>
+                            <span>TỰ ĐỘNG LẮC</span>
+                        </button>
+                        
+                        <button class="control-btn reset-btn" id="reset-btn">
+                            <i class="fas fa-redo"></i>
+                            <span>CHƠI LẠI</span>
+                        </button>
+                    </div>
+
+                    <!-- History -->
+                    <div class="history-panel">
+                        <h3><i class="fas fa-history"></i> LỊCH SỬ GẦN ĐÂY</h3>
+                        <div class="history-list" id="history-list">
+                            <!-- History items will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column - Betting -->
+            <section class="game-column betting-column">
+                <div class="panel betting-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-hand-holding-usd"></i> ĐẶT CƯỢC</h2>
+                        <div class="current-bet-display">
+                            <span>Mức cược hiện tại:</span>
+                            <div class="bet-chip-display" id="current-chip">10</div>
+                            <span class="chip-unit">XU</span>
+                        </div>
+                    </div>
+
+                    <!-- Chip Selector -->
+                    <div class="chip-selector-panel">
+                        <div class="chip-buttons">
+                            <button class="chip-btn chip-10" data-value="10">
+                                <div class="chip-inner">
+                                    <span class="chip-value">10</span>
+                                </div>
+                                <div class="chip-light"></div>
+                            </button>
+                            <button class="chip-btn chip-50" data-value="50">
+                                <div class="chip-inner">
+                                    <span class="chip-value">50</span>
+                                </div>
+                                <div class="chip-light"></div>
+                            </button>
+                            <button class="chip-btn chip-100" data-value="100">
+                                <div class="chip-inner">
+                                    <span class="chip-value">100</span>
+                                </div>
+                                <div class="chip-light"></div>
+                            </button>
+                            <button class="chip-btn chip-500" data-value="500">
+                                <div class="chip-inner">
+                                    <span class="chip-value">500</span>
+                                </div>
+                                <div class="chip-light"></div>
+                            </button>
+                        </div>
+
+                        <div class="custom-bet-input">
+                            <input type="number" id="custom-bet" min="10" max="1000" value="10" placeholder="Nhập mức cược">
+                            <button class="set-btn" id="set-bet">
+                                <i class="fas fa-check"></i> ÁP DỤNG
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Betting Grid -->
+                    <div class="betting-grid">
+                        <!-- Bầu -->
+                        <div class="bet-item" data-type="bau">
+                            <div class="bet-header">
+                                <div class="bet-icon">
+                                    <i class="fas fa-apple-alt"></i>
+                                </div>
+                                <h3>BẦU</h3>
+                                <div class="bet-multiplier">1:1</div>
+                            </div>
+                            <div class="bet-body">
+                                <div class="bet-amount" id="bet-bau">0</div>
+                                <div class="bet-currency">XU</div>
+                            </div>
+                            <div class="bet-controls">
+                                <button class="bet-action add-bet" data-type="bau">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="bet-action clear-bet" data-type="bau">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="bet-highlight"></div>
+                        </div>
+
+                        <!-- Cua -->
+                        <div class="bet-item" data-type="cua">
+                            <div class="bet-header">
+                                <div class="bet-icon">
+                                    <i class="fas fa-crab"></i>
+                                </div>
+                                <h3>CUA</h3>
+                                <div class="bet-multiplier">1:1</div>
+                            </div>
+                            <div class="bet-body">
+                                <div class="bet-amount" id="bet-cua">0</div>
+                                <div class="bet-currency">XU</div>
+                            </div>
+                            <div class="bet-controls">
+                                <button class="bet-action add-bet" data-type="cua">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="bet-action clear-bet" data-type="cua">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="bet-highlight"></div>
+                        </div>
+
+                        <!-- Tôm -->
+                        <div class="bet-item" data-type="tom">
+                            <div class="bet-header">
+                                <div class="bet-icon">
+                                    <i class="fas fa-shrimp"></i>
+                                </div>
+                                <h3>TÔM</h3>
+                                <div class="bet-multiplier">1:1</div>
+                            </div>
+                            <div class="bet-body">
+                                <div class="bet-amount" id="bet-tom">0</div>
+                                <div class="bet-currency">XU</div>
+                            </div>
+                            <div class="bet-controls">
+                                <button class="bet-action add-bet" data-type="tom">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="bet-action clear-bet" data-type="tom">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="bet-highlight"></div>
+                        </div>
+
+                        <!-- Cá -->
+                        <div class="bet-item" data-type="ca">
+                            <div class="bet-header">
+                                <div class="bet-icon">
+                                    <i class="fas fa-fish"></i>
+                                </div>
+                                <h3>CÁ</h3>
+                                <div class="bet-multiplier">1:1</div>
+                            </div>
+                            <div class="bet-body">
+                                <div class="bet-amount" id="bet-ca">0</div>
+                                <div class="bet-currency">XU</div>
+                            </div>
+                            <div class="bet-controls">
+                                <button class="bet-action add-bet" data-type="ca">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="bet-action clear-bet" data-type="ca">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="bet-highlight"></div>
+                        </div>
+
+                        <!-- Gà -->
+                        <div class="bet-item" data-type="ga">
+                            <div class="bet-header">
+                                <div class="bet-icon">
+                                    <i class="fas fa-crow"></i>
+                                </div>
+                                <h3>GÀ</h3>
+                                <div class="bet-multiplier">1:1</div>
+                            </div>
+                            <div class="bet-body">
+                                <div class="bet-amount" id="bet-ga">0</div>
+                                <div class="bet-currency">XU</div>
+                            </div>
+                            <div class="bet-controls">
+                                <button class="bet-action add-bet" data-type="ga">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="bet-action clear-bet" data-type="ga">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="bet-highlight"></div>
+                        </div>
+
+                        <!-- Nai -->
+                        <div class="bet-item" data-type="nai">
+                            <div class="bet-header">
+                                <div class="bet-icon">
+                                    <i class="fas fa-deer"></i>
+                                </div>
+                                <h3>NAI</h3>
+                                <div class="bet-multiplier">1:1</div>
+                            </div>
+                            <div class="bet-body">
+                                <div class="bet-amount" id="bet-nai">0</div>
+                                <div class="bet-currency">XU</div>
+                            </div>
+                            <div class="bet-controls">
+                                <button class="bet-action add-bet" data-type="nai">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                                <button class="bet-action clear-bet" data-type="nai">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="bet-highlight"></div>
+                        </div>
+                    </div>
+
+                    <!-- Betting Actions -->
+                    <div class="betting-actions">
+                        <button class="action-btn clear-all-btn" id="clear-all-btn">
+                            <i class="fas fa-trash"></i>
+                            <span>XÓA TẤT CẢ</span>
+                        </button>
+                        
+                        <button class="action-btn quick-bet-btn" id="quick-bet-btn">
+                            <i class="fas fa-bolt"></i>
+                            <span>CƯỢC NHANH</span>
+                        </button>
+                        
+                        <button class="action-btn max-bet-btn" id="max-bet-btn">
+                            <i class="fas fa-fire"></i>
+                            <span>CƯỢC TỐI ĐA</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Info -->
+                <div class="panel info-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-info-circle"></i> THÔNG TIN VÁN CHƠI</h3>
+                    </div>
+                    <div class="info-content">
+                        <div class="game-stats">
+                            <div class="stat-row">
+                                <span class="stat-label">Kết quả cuối:</span>
+                                <span class="stat-value" id="last-result">--- --- ---</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Tổng thắng:</span>
+                                <span class="stat-value win-amount" id="last-win">0 XU</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Lợi nhuận:</span>
+                                <span class="stat-value" id="last-profit">0 XU</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-breakdown">
+                            <h4><i class="fas fa-chart-pie"></i> PHÂN TÍCH KẾT QUẢ</h4>
+                            <div class="breakdown-list" id="breakdown-list">
+                                <!-- Results breakdown will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotkeys -->
+                <div class="panel hotkeys-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-keyboard"></i> PHÍM TẮT</h3>
+                    </div>
+                    <div class="hotkeys-grid">
+                        <div class="hotkey-item">
+                            <kbd>1</kbd>
+                            <span>Bầu</span>
+                        </div>
+                        <div class="hotkey-item">
+                            <kbd>2</kbd>
+                            <span>Cua</span>
+                        </div>
+                        <div class="hotkey-item">
+                            <kbd>3</kbd>
+                            <span>Tôm</span>
+                        </div>
+                        <div class="hotkey-item">
+                            <kbd>4</kbd>
+                            <span>Cá</span>
+                        </div>
+                        <div class="hotkey-item">
+                            <kbd>5</kbd>
+                            <span>Gà</span>
+                        </div>
+                        <div class="hotkey-item">
+                            <kbd>6</kbd>
+                            <span>Nai</span>
+                        </div>
+                        <div class="hotkey-item">
+                            <kbd>SPACE</kbd>
+                            <span>Lắc xúc xắc</span>
+                        </div>
+                        <div class="hotkey-item">
+                            <kbd>C</kbd>
+                            <span>Xóa cược</span>
+                        </div>
+                        <div class="hotkey-item">
+                            <kbd>A</kbd>
+                            <span>Tự động lắc</span>
+                        </div>
+                        <div class="hotkey-item">
+                            <kbd>R</kbd>
+                            <span>Chơi lại</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-dice-d20"></i>
+                    <span>BẦU CUA TÔM CÁ VIP</span>
+                </div>
+                <div class="footer-message">
+                    <p><i class="fas fa-heart"></i> Trò chơi dân gian Việt Nam - Chơi vui, chơi lành mạnh!</p>
+                    <p class="copyright">© 2024 - Phiên bản Premium</p>
+                </div>
+                <div class="footer-actions">
+                    <button class="footer-btn" id="stats-btn">
+                        <i class="fas fa-chart-bar"></i>
+                    </button>
+                    <button class="footer-btn" id="settings-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-content">
+            <div class="spinner">
+                <div class="spinner-circle"></div>
+                <div class="spinner-glow"></div>
+            </div>
+            <p class="loading-text">Đang xử lý...</p>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-box">
+            <h3 class="modal-title" id="modal-title">Xác nhận</h3>
+            <p class="modal-message" id="modal-message"></p>
+            <div class="modal-buttons">
+                <button class="modal-btn confirm-btn" id="modal-confirm">Đồng ý</button>
+                <button class="modal-btn cancel-btn" id="modal-cancel">Hủy bỏ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
